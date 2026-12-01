@@ -1,0 +1,4 @@
+.venv_rec/
+recordings/
+__pycache__/
+*.py[cod]

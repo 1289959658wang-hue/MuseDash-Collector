@@ -36,8 +36,8 @@ except ImportError as _imp_err:
     print(f"[collector] 缺少运行依赖 ({_imp_err})，请先双击运行「1_setup.bat」。", flush=True)
     raise SystemExit(1)
 
-DEFAULT_ROI_16_10 = (0.16, 0.18, 0.90, 0.78)
-DEFAULT_ROI_16_9 = (0.16, 0.145, 0.90, 0.811)
+DEFAULT_ROI_16_10 = (0.08, 0.18, 0.86, 0.78)
+DEFAULT_ROI_16_9 = (0.08, 0.145, 0.86, 0.811)
 DEFAULT_SLOTS = ("air_0", "air_1", "ground_0", "ground_1")
 
 VK_MAP: dict[str, int] = {
@@ -107,6 +107,7 @@ class FrameSample:
     song_session: str = "default"
     timestamp_ms: float = 0.0
     cropped_roi: bool = False
+    roi_box: list[float] | None = None
 
 
 def save_manifest(samples: list[FrameSample], jsonl_path: Path) -> None:
@@ -628,6 +629,7 @@ def main() -> None:
                         song_session=f"{session_name}_t{state['take']}",
                         timestamp_ms=round((t0 - t_origin) * 1000.0, 2),
                         cropped_roi=True,
+                        roi_box=[round(float(v), 4) for v in roi_box],
                     )
                 )
                 if len(rows) % 300 == 0:
